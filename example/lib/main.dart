@@ -48,9 +48,7 @@ class _MyHomePageState extends State<MyHomePage> {
         itemBuilder: (context, index) {
           final language = allLanguages[index];
           return ListTile(
-            leading: CircleAvatar(
-              child: Text(language.code),
-            ),
+            leading: CircleAvatar(child: Text(language.code)),
             title: Text(language.name),
             subtitle: Text(language.localizedName ?? "Unknown"),
           );
