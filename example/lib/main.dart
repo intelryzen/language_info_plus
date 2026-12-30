@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:language_info_plus/language_info_plus.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

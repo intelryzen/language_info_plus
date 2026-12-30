@@ -1,6 +1,6 @@
 import 'dart:convert';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:language_info_plus/src/model/language_model.dart';
 import 'package:language_info_plus/src/resource/english_names.dart';
 
