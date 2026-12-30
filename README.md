@@ -16,10 +16,10 @@
 
 ## Features
 
-- **Extensive Language Data**: Access a wide range of languages with their ISO codes and English names.
-- **Localization**: Optionally load localized language names based on the device's locale.
-- **Easy Integration**: Simplified APIs to access all languages, the device language, or retrieve a language by its code.
-- **Optional Initialization**: Call `initializeLanguage()` in your app's `main()` to load localized language names.
+- **Extensive CLDR Language Data**: Access 316 standard ISO 639 / BCP 47 language, script, and regional codes synchronized from official Unicode CLDR data.
+- **Script & Regional Localization**: Load localized language names across 360+ distinct CLDR locales, automatically distinguishing script and regional variants (e.g., `zh_TW` / `zh_Hant`, `zh_HK`, `sr_Latn`, `pt_PT`, `es_419`, `en_GB`).
+- **Easy Integration**: Simplified APIs to access all languages, the device language, or retrieve a language by its code (with automatic case/underscore normalization and legacy ISO alias fallback).
+- **Optional Initialization**: Call `initializeLanguage()` in your app's `main()` (or pass an explicit `Locale`) to load localized language names.
 
 ---
 
@@ -67,8 +67,8 @@ The `language_info_plus` library provides a set of static methods and properties
 | `LanguageInfoPlus.languages`                      | `List<Language>`        | Returns a list of all available languages.                                                         |
 | `LanguageInfoPlus.deviceLocale`                   | `Locale`               | The current device locale derived from `WidgetsBinding.instance.platformDispatcher.locale`.           |
 | `LanguageInfoPlus.deviceLanguage`                  | `Language`             | Matches the device’s language code to a `Language`.       |
-| `LanguageInfoPlus.getLanguageByCode(String languageCode)` | `Language?`             | Fetches a `Language` by its ISO 639-1 code (e.g., “en”, “ko”). Returns `null` if not found.          |
-| `initializeLanguage()`                    | `Future<void>`         | Loads localized language names. Must be called **before** accessing `localizedName`. Recommended in main(). |
+| `LanguageInfoPlus.getLanguageByCode(String languageCode)` | `Language?`             | Fetches a `Language` by its ISO 639 / BCP 47 code (e.g., `"en"`, `"ko"`, `"zh-Hant"`, `"zh-TW"`). Returns `null` if not found. |
+| `initializeLanguage({Locale? locale})`         | `Future<void>`         | Loads localized language names for `locale` (defaults to the device locale). Must be called **before** accessing `localizedName`. |
 
 ---
 ## Language Model
